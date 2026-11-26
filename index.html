@@ -1,137 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover your personal beauty style with MirrorMe Beauty. Explore makeup inspiration and personalised recommendations.">
-  <title>MirrorMe Beauty | Beauty, But Personal</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MirrorMe Beauty — personalised beauty inspiration, recommendations and products.">
+  <title>MirrorMe Beauty | Beauty, but personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="#home" aria-label="MirrorMe Beauty home">
-      MirrorMe Beauty
-      <span>BEAUTY, BUT PERSONAL</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#try">Virtual Try-On</a>
-      <a href="#match">Beauty Finder</a>
-      <a href="#collection">My Collection</a>
-      <a href="#shop">Shop</a>
+    <a class="logo" href="#home">MirrorMe<span>Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#finder">Beauty finder</a><a href="#tryon">Virtual try-on</a><a href="#shop">Shop</a><a href="#blog">Beauty blog</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">YOUR BEAUTY. YOUR WAY.</p>
-        <h1>Meet the makeup that feels like you.</h1>
-        <p>Discover your perfect beauty look with personalised recommendations, virtual makeup inspiration and products chosen around you.</p>
-        <a class="button-link" href="#match">Find Your Glow ✨</a>
+      <div class="hero-copy"><p class="eyebrow">YOUR BEAUTY. YOUR WAY.</p><h1>Beauty that feels<br><em>like you.</em></h1>
+        <p>Discover makeup ideas, products and beauty tips that suit your style, preferences and budget.</p>
+        <a class="button" href="#finder">Find your beauty style</a>
       </div>
-      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900" alt="Beauty editorial portrait">
+      <div class="hero-image" role="img" aria-label="Beauty portrait"></div>
     </section>
 
-    <section class="intro">
-      <p class="eyebrow">A LITTLE MORE PERSONAL</p>
-      <h2>Beauty made for you</h2>
-      <p class="subtitle">Everything you need to explore, experiment and feel confident in your own style.</p>
-      <div class="features">
-        <article class="card">
-          <h3>♡ Try Before You Buy</h3>
-          <p>Explore different makeup looks and shades before choosing your next products.</p>
-        </article>
-        <article class="card">
-          <h3>✧ Your Beauty Match</h3>
-          <p>Discover makeup recommendations based on your preferences and budget.</p>
-        </article>
-        <article class="card">
-          <h3>♡ Love What You Own</h3>
-          <p>Find new ways to use your existing makeup instead of constantly buying more.</p>
-        </article>
+    <section class="intro section" id="about"><p class="eyebrow">WELCOME TO MIRRORME</p><h2>Because beauty is personal.</h2>
+      <p class="narrow">MirrorMe Beauty is a personalised beauty concept designed to make finding your look easier. Explore inspiration, discover products and build a routine that reflects who you are.</p>
+      <div class="feature-grid">
+        <article class="feature"><span>01</span><h3>Made for you</h3><p>Get ideas based on the look you love and the amount you want to spend.</p></article>
+        <article class="feature"><span>02</span><h3>Explore your style</h3><p>Try different makeup inspirations and find looks to make your own.</p></article>
+        <article class="feature"><span>03</span><h3>Feel confident</h3><p>Simple guidance to help you make beauty choices with confidence.</p></article>
       </div>
     </section>
 
-    <section class="pink-section" id="try">
-      <p class="eyebrow">YOUR PERSONAL BEAUTY EXPERIENCE</p>
-      <h2>Find your beauty match</h2>
-      <p class="subtitle">Tell us a little about your style and discover a look you might love.</p>
-      <div class="trybox" id="match">
-        <label for="style">What makeup style do you prefer?</label>
-        <select id="style">
-          <option>Natural and glowing</option>
-          <option>Soft glam</option>
-          <option>Full glam</option>
-          <option>Minimal everyday makeup</option>
-        </select>
-
-        <label for="budget">What is your beauty budget?</label>
-        <select id="budget">
-          <option>Under £20</option>
-          <option>£20–£40</option>
-          <option>£40–£60</option>
-          <option>£60+</option>
-        </select>
-
-        <button type="button" id="find-look-button">Discover My Look ✨</button>
-        <div class="result" id="result" aria-live="polite" hidden></div>
-      </div>
+    <section class="finder section" id="finder"><div class="section-heading"><p class="eyebrow">A LITTLE ABOUT YOUR LOOK</p><h2>Your personal beauty finder</h2><p>Choose a few preferences and get a starter recommendation.</p></div>
+      <form id="beautyForm" class="panel">
+        <label for="style">Which makeup style do you like?</label><select id="style"><option value="natural">Natural and fresh</option><option value="glam">Glam and bold</option><option value="soft">Soft and romantic</option><option value="creative">Creative and colourful</option></select>
+        <label for="budget">What is your budget?</label><select id="budget"><option value="low">Under £25</option><option value="medium">£25–£60</option><option value="high">£60+</option></select>
+        <label for="occasion">What are you shopping for?</label><select id="occasion"><option value="everyday">Everyday makeup</option><option value="work">Work or study</option><option value="event">A special occasion</option></select>
+        <button class="button" type="submit">Show my recommendation</button>
+        <div id="recommendation" class="result" aria-live="polite">Your personalised suggestion will appear here.</div>
+      </form>
     </section>
 
-    <section id="collection">
-      <p class="eyebrow">MAKE THE MOST OF YOUR MAKEUP</p>
-      <h2>My Makeup Collection</h2>
-      <p class="subtitle">You don't always need something new. Sometimes you just need a new way to use what you have.</p>
-      <div class="card collection-card">
-        <h3>What's already in your makeup bag?</h3>
-        <label class="visually-hidden" for="owned">Makeup products you already own</label>
-        <input id="owned" type="text" placeholder="e.g. mascara, blush, lip gloss">
-        <button type="button" id="suggest-button">Find a new look</button>
-        <div class="result" id="owned-result" aria-live="polite" hidden></div>
-      </div>
+    <section class="tryon section" id="tryon"><div class="section-heading"><p class="eyebrow">PLAY WITH YOUR LOOK</p><h2>Virtual try-on preview</h2><p>Upload a photo to preview it on this page, then choose a makeup mood. This prototype does not digitally apply makeup or analyse your face.</p></div>
+      <div class="tryon-grid panel"><div><label class="upload-label" for="photoUpload">Choose a photo</label><input type="file" id="photoUpload" accept="image/*"><div class="photo-frame"><img id="photoPreview" alt="Your selected photo preview" hidden><span id="photoPlaceholder">Your photo preview will appear here</span></div></div>
+        <div><label for="makeupMood">Choose a makeup mood</label><select id="makeupMood"><option>Fresh and natural</option><option>Soft glam</option><option>Bold evening</option><option>Rosy and romantic</option></select><p class="small-note">This is a visual concept feature only. No photo is uploaded to a server.</p><p id="moodMessage" class="result">Choose a mood to start exploring.</p></div></div>
     </section>
 
-    <section class="pink-section" id="shop">
-      <p class="eyebrow">A FEW BEAUTY FAVOURITES</p>
-      <h2>Shop your glow</h2>
-      <p class="subtitle">Explore the essentials to help create your favourite looks.</p>
-      <div class="products">
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600" alt="Lipstick product">
-          <h3>Everyday Lip Colour</h3>
-          <p>Find a shade that feels like you.</p>
-          <strong>From £12</strong>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Makeup products">
-          <h3>Glow Essentials</h3>
-          <p>Your everyday beauty favourites.</p>
-          <strong>From £18</strong>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600" alt="Makeup collection">
-          <h3>Beauty Starter Kit</h3>
-          <p>Everything you need to get started.</p>
-          <strong>From £25</strong>
-        </article>
-      </div>
-      <p class="small-note">Sample product display – products are illustrative and not available for purchase.</p>
+    <section class="collection section"><p class="eyebrow">SAVE YOUR FAVOURITES</p><h2>Build your makeup collection</h2><p class="narrow">Keep track of the products and looks you want to try. Start with these categories:</p>
+      <div class="pill-row"><span>Foundation</span><span>Concealer</span><span>Blush</span><span>Mascara</span><span>Lip products</span><span>Eyeshadow</span></div>
     </section>
 
-    <section class="about">
-      <p class="eyebrow">GET TO KNOW US</p>
-      <h2>Beauty is personal.</h2>
-      <p class="subtitle">At MirrorMe Beauty, we believe everyone deserves to feel confident in their own skin. Our idea combines beauty and technology to make discovering makeup easier, more personal and more affordable.</p>
+    <section class="shop section" id="shop"><div class="section-heading"><p class="eyebrow">THE BEAUTY EDIT</p><h2>Explore the shop</h2><p>Example product categories for the MirrorMe concept.</p></div>
+      <div class="product-grid">
+        <article class="product-card"><div class="product-image product-one"></div><h3>Everyday essentials</h3><p>Simple staples for your daily routine.</p><span class="price">From £8</span></article>
+        <article class="product-card"><div class="product-image product-two"></div><h3>Soft glam favourites</h3><p>Subtle touches for a polished look.</p><span class="price">From £12</span></article>
+        <article class="product-card"><div class="product-image product-three"></div><h3>Statement beauty</h3><p>Colour and confidence for special moments.</p><span class="price">From £10</span></article>
+      </div><p class="small-note">Products and prices are placeholders for this student prototype, not live products for sale.</p>
     </section>
+
+    <section class="blog section" id="blog"><p class="eyebrow">TIPS, TRENDS & INSPIRATION</p><h2>The MirrorMe beauty blog</h2><div class="blog-grid"><article><span class="blog-tag">BEGINNER TIPS</span><h3>Building a simple everyday makeup routine</h3><p>Start with a few products that make you feel comfortable and confident.</p></article><article><span class="blog-tag">INSPIRATION</span><h3>Finding a makeup look that feels like you</h3><p>Use trends as inspiration, but choose what suits your own personality.</p></article><article><span class="blog-tag">BUDGET BEAUTY</span><h3>Making your beauty budget go further</h3><p>Plan what you need and focus on products you will use regularly.</p></article></div></section>
+
+    <section class="offer section"><p class="eyebrow">A LITTLE TREAT</p><h2>Enjoy 10% off your first order</h2><p>Use the example code below when testing the website concept.</p><button class="code-button" id="copyCode" type="button">MIRROR10 · Copy code</button><p id="copyMessage" class="small-note" aria-live="polite"></p></section>
+
+    <section class="contact section" id="contact"><p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p><h2>Contact MirrorMe</h2><p>Have a question or an idea? Get in touch using the placeholder details below.</p><p><strong>Email:</strong> hello@mirrormebeauty.example</p><p><strong>Phone:</strong> 00000 000000</p><p class="small-note">Replace these example contact details before publishing.</p></section>
   </main>
-
-  <footer>
-    <div class="footer-logo">MirrorMe Beauty</div>
-    <p>Your beauty. Your way.</p>
-    <p><a href="#home">Home</a> · <a href="#shop">Shop</a> · <a href="#collection">My Collection</a></p>
-    <p>© 2026 MirrorMe Beauty. All rights reserved.</p>
-  </footer>
+  <footer><a class="logo" href="#home">MirrorMe<span>Beauty</span></a><p>Beauty, but personal.</p><p class="small-note">Student website prototype · <span id="year"></span></p></footer>
+  <script src="script.js"></script>
 </body>
 </html>
